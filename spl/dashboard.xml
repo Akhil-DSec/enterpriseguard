@@ -1,0 +1,43 @@
+<dashboard>
+  <label>EnterpriseGuard — Executive Security Dashboard</label>
+  <description>Third-party risk, controls, remediation and vendor incidents (index ent_sec). Synthetic lab data.</description>
+  <row>
+    <panel>
+      <title>Vendor incidents by severity (30d)</title>
+      <chart>
+        <search>
+          <query>index=ent_sec sourcetype=ent:vendor event_type=vendor_incident earliest=-30d | stats count by severity</query>
+        </search>
+        <option name="charting.chart">pie</option>
+      </chart>
+    </panel>
+    <panel>
+      <title>Control failures by framework</title>
+      <chart>
+        <search>
+          <query>index=ent_sec sourcetype=ent:event event_type=control_failure | stats count by framework_ref | sort - count</query>
+        </search>
+        <option name="charting.chart">bar</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Vendor incidents over time</title>
+      <chart>
+        <search>
+          <query>index=ent_sec sourcetype=ent:vendor event_type=vendor_incident | timechart span=1d count by severity</query>
+        </search>
+        <option name="charting.chart">line</option>
+      </chart>
+    </panel>
+    <panel>
+      <title>Recent vendor incidents</title>
+      <table>
+        <search>
+          <query>index=ent_sec sourcetype=ent:vendor event_type=vendor_incident | table _time vendor_id severity summary | sort - _time | head 20</query>
+        </search>
+      </table>
+    </panel>
+  </row>
+</dashboard>

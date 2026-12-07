@@ -1,0 +1,48 @@
+# q01 — All vendor incidents in the last 30 days
+index=ent_sec sourcetype=ent:vendor event_type=vendor_incident
+| table _time vendor_id severity summary
+| sort - _time
+
+# q02 — High and Critical vendor incidents
+index=ent_sec sourcetype=ent:vendor event_type=vendor_incident severity IN ("High", "Critical")
+| stats count by vendor_id severity
+| sort - count
+
+# q03 — Control failures by framework reference
+index=ent_sec sourcetype=ent:event event_type=control_failure
+| stats count by framework_ref
+| sort - count
+
+# q04 — Overdue remediation items (from ingested remediation events)
+index=ent_sec sourcetype=ent:event event_type=remediation_overdue
+| table _time item_id severity owner due_date
+| sort due_date
+
+# q05 — Vendor incidents by severity over time
+index=ent_sec sourcetype=ent:vendor event_type=vendor_incident
+| timechart span=1d count by severity
+
+# q06 — Critical vendors with any incident in the last 90 days
+index=ent_sec sourcetype=ent:vendor event_type=vendor_incident
+| stats count as incidents, values(severity) as severities by vendor_id
+| where incidents > 0
+| sort - incidents
+
+# q07 — HEC test events (connectivity verification)
+index=ent_sec sourcetype=ent:event event_type=hec_test
+| table _time message
+| sort - _time
+
+# q08 — Risk events by category
+index=ent_sec sourcetype=ent:risk
+| stats count by category
+| sort - count
+
+# q09 — All events for one vendor (replace VEN-003)
+index=ent_sec vendor_id="VEN-003"
+| table _time sourcetype event_type severity summary
+| sort - _time
+
+# q10 — Daily event volume by sourcetype
+index=ent_sec
+| timechart span=1d count by sourcetype
