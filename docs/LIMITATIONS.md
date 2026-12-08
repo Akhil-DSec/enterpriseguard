@@ -14,10 +14,10 @@
 - **No authentication.** The Streamlit app has no login; the FastAPI API
   is read-only and unauthenticated. Do not expose either to a network
   with real data.
-- **No real Streamlit dashboard screenshot.** The charts in
-  `docs/screenshots/` are real matplotlib charts from the seeded database,
-  not screenshots of the running dashboard. A genuine screenshot must be
-  taken on the user's own machine.
+- **Real dashboard screenshots.** `docs/screenshots/dashboard.png` and
+  `docs/screenshots/vendors.png` are screenshots of the running Streamlit
+  dashboard; the other charts in `docs/screenshots/` are real matplotlib
+  charts from the seeded database.
 - **Seeded figures are self-consistency checks.** Counts and scores prove
   the code works on its own data; they are not detection accuracy,
   performance benchmarks, or business impact.

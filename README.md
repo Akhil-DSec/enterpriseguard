@@ -11,6 +11,17 @@ with Splunk HEC integration (simulated by default).
 > seeded database is invented. This is a lab demonstration, not a real vendor
 > assessment, audit, certification, or compliance result.
 
+## Dashboard & Architecture
+
+![EnterpriseGuard dashboard](docs/screenshots/dashboard.png)
+
+![EnterpriseGuard architecture](docs/architecture.png)
+
+The dashboard above is a screenshot of the Streamlit app running against
+the seeded database. The architecture diagram shows the data flow from the
+seeded SQLite database through the domain modules to the Streamlit
+dashboard, the read-only FastAPI API, and the Splunk HEC client.
+
 ## What it does
 
 - **Executive dashboard** — KPIs computed live from SQLite (assets, vendors,
@@ -52,6 +63,38 @@ with Splunk HEC integration (simulated by default).
 | Controls | Implemented 30, Partial 12, Gap 8 |
 | Remediation | 9 open, 1 completed (10.0%), 0 overdue as of 2026-12-07 |
 
+## QA, Rule Tuning, and Edge-Case Resolution
+
+The test suite caught real defects during development, and each one was
+fixed and locked in with a regression test before the suite went green:
+
+| Finding | Resolution |
+|---|---|
+| First run: 42 passed, 7 failed — 6 wrong test expectations (Restricted assets 9 not 8; NIST Implemented 25 not 15; ISO Gap 8 not 3; untested plans 3 not 4; no Critical risks in seed; no Critical vendor tier in seed) | Expectations corrected to match the seeded data; tests now assert the verified figures |
+| `vendors.onboarding_status()` returned `next: None` for stage "Approved" instead of "Onboarded" | Real bug fixed in `src/vendors.py`; the test now asserts Approved → next Onboarded |
+| Splunk HEC failure path: dummy token, no Splunk running | `test_connection()` returns connection refused, mode stays SIMULATED, and the app does not crash |
+
+Final state: **49 passed, 0 failed** (re-verified 49 passed in 0.27s).
+Full detail: `docs/TEST_RESULTS.md`, `docs/TEST_CASES.md`.
+
+## Known Limitations & Production Considerations
+
+- **Deterministic seeded datasets.** The seeded data uses fixed, known
+  values so rule thresholds and scoring can be verified exactly and
+  regressions caught in CI. That determinism does not model low-and-slow
+  evasion: a production deployment would need rolling baselines, stateful
+  entity risk scoring, or UEBA-style behavioural analytics to detect
+  activity spread thinly over time.
+- **Splunk validated offline, not live.** The `.conf` files, SPL queries,
+  dashboard XML, and HEC client are validated for schema/syntax and safe
+  fallback behaviour (SIMULATED mode when no Splunk is reachable). No live
+  Splunk search, dashboard, or alert has been executed. `spl/README.md`
+  and `docs/SPLUNK_SETUP.md` document what remains to verify against a
+  live Splunk Enterprise instance (Docker trial), including index/sourcetype
+  creation, HEC token setup, and the first ingestion check.
+- See `docs/LIMITATIONS.md` for the full list (synthetic data only, no
+  certification claim, no authentication).
+
 ## Quick start
 
 ```bash
@@ -76,7 +119,7 @@ spl/                    indexes.conf, sourcetypes.conf, queries.spl (10),
                         dashboard.xml, alerts.md, README.md
 tests/                  49 pytest tests
 docs/                   Architecture, install, technical, test results,
-                        limitations, interview prep, resume, LinkedIn
+                        limitations, ownership
 data/enterpriseguard.db SQLite database (created by seed_data.py)
 ```
 
@@ -87,8 +130,9 @@ data/enterpriseguard.db SQLite database (created by seed_data.py)
 - `docs/TECHNICAL.md` — module reference
 - `docs/TEST_CASES.md` / `docs/TEST_RESULTS.md` — what is tested, real output
 - `docs/LIMITATIONS.md` — what this is not
-- `docs/INTERVIEW_PREP.md` — 2-min / 5-min walkthroughs, 30 Q&A
-- `docs/RESUME.md` / `docs/LINKEDIN.md` — recruiter-ready material
+- `docs/OWNERSHIP.md` — authorship and scope
+- `DEVELOPMENT_LOG.md` — build log, including failures found and fixed
+- `docs/SPLUNK_SETUP.md` — live Splunk trial setup (not yet tested here)
 - `spl/README.md` — Splunk ingestion, field extraction, remaining tests
 
 ## Contact

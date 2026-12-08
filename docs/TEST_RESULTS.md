@@ -74,6 +74,6 @@ LIMITATIONS.md.
 - `docs/screenshots/vendors-by-risk-tier.png` — 20,471 bytes
 - `docs/screenshots/remediation-by-severity.png` — 24,269 bytes
 
-All charts are real matplotlib output from the seeded database. No
-Streamlit dashboard screenshot exists — this is a headless VM; the user
-must take a genuine screenshot on their own machine.
+All charts are real matplotlib output from the seeded database. Real
+screenshots of the running Streamlit dashboard are in
+`docs/screenshots/dashboard.png` and `docs/screenshots/vendors.png`.

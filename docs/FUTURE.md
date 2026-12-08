@@ -19,5 +19,6 @@
    access reviews coming due.
 9. **Risk trend history** — snapshot risk scores over time instead of only
    the current register.
-10. **Streamlit dashboard screenshots** — take genuine screenshots on a
-    real machine and add them to `docs/screenshots/`.
+10. **Streamlit dashboard screenshots** — done: real screenshots of the
+    live dashboard and Vendors page are in `docs/screenshots/`
+    (dashboard.png, vendors.png).
