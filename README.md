@@ -90,3 +90,7 @@ data/enterpriseguard.db SQLite database (created by seed_data.py)
 - `docs/INTERVIEW_PREP.md` — 2-min / 5-min walkthroughs, 30 Q&A
 - `docs/RESUME.md` / `docs/LINKEDIN.md` — recruiter-ready material
 - `spl/README.md` — Splunk ingestion, field extraction, remaining tests
+
+## Contact
+
+Questions or opportunities: akhil.cyg@gmail.com
