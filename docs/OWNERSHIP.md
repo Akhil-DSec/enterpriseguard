@@ -1,6 +1,6 @@
 # Ownership
 
-EnterpriseGuard was built by me (Akhil Reddy Bade) as a portfolio lab project in
+EnterpriseGuard was built by me (Akhil Reddy) as a portfolio lab project in
 December 2026. I designed the data model, wrote all Python source code,
 the Streamlit dashboard, the FastAPI API, the Splunk HEC client and SPL
 artefacts, the seed dataset, and all 49 tests, and I ran and verified the
